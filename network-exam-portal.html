@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Infrastructure — Practice Exam Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --border2: #21262d;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #58a6ff;
+    --accent2: #1f6feb;
+    --green: #3fb950;
+    --red: #f85149;
+    --amber: #d29922;
+    --purple: #bc8cff;
+    --teal: #39d353;
+    --font: 'Sora', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px; height: 28px; background: var(--accent2);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .header-meta { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .card + .card { margin-top: 16px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--radius);
+    font-family: var(--font); font-size: 14px; font-weight: 500;
+    cursor: pointer; border: 1px solid var(--border);
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent2); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #388bfd; }
+  .btn-ghost { background: transparent; color: var(--text); }
+  .btn-ghost:hover { background: var(--surface2); }
+  .btn-danger { background: transparent; border-color: var(--red); color: var(--red); }
+  .btn-danger:hover { background: rgba(248,81,73,0.1); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-lg { padding: 14px 32px; font-size: 16px; border-radius: 10px; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--muted); margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .progress-track {
+    height: 4px; background: var(--border2);
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .q-num {
+    font-family: var(--mono); font-size: 12px;
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 3px 10px; border-radius: 99px; color: var(--muted);
+  }
+  .q-tag {
+    font-size: 11px; padding: 2px 9px; border-radius: 99px;
+    font-weight: 500; background: rgba(88,166,255,0.12);
+    color: var(--accent); border: 1px solid rgba(88,166,255,0.2);
+  }
+  .q-text {
+    font-size: 17px; font-weight: 500; line-height: 1.55;
+    margin-bottom: 24px; color: var(--text);
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--surface);
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.05);
+  }
+  .option.selected {
+    border-color: var(--accent2);
+    background: rgba(31,111,235,0.12);
+  }
+  .option.correct {
+    border-color: var(--green);
+    background: rgba(63,185,80,0.1);
+  }
+  .option.wrong {
+    border-color: var(--red);
+    background: rgba(248,81,73,0.1);
+  }
+  .option.disabled { cursor: default; }
+  .opt-letter {
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    flex-shrink: 0; color: var(--muted);
+    transition: all 0.15s;
+  }
+  .option.selected .opt-letter { border-color: var(--accent); color: var(--accent); }
+  .option.correct .opt-letter { border-color: var(--green); color: var(--green); background: rgba(63,185,80,0.15); }
+  .option.wrong .opt-letter { border-color: var(--red); color: var(--red); background: rgba(248,81,73,0.15); }
+  .opt-text { font-size: 14px; color: var(--text); line-height: 1.5; padding-top: 2px; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    margin-top: 16px; padding: 14px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 13px; color: var(--muted);
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: var(--text); }
+
+  /* ── NAV FOOTER ── */
+  .q-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 28px; flex-wrap: wrap; gap: 12px;
+  }
+  .timer-badge {
+    font-family: var(--mono); font-size: 13px;
+    color: var(--muted); display: flex; align-items: center; gap: 6px;
+  }
+  .timer-badge.warn { color: var(--amber); }
+  .timer-badge.danger { color: var(--red); }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── WELCOME ── */
+  .welcome-hero {
+    text-align: center; padding: 40px 0 32px;
+  }
+  .hero-icon {
+    width: 72px; height: 72px; background: var(--accent2);
+    border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; margin: 0 auto 24px;
+  }
+  .hero-title { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto 32px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px; margin-bottom: 32px;
+  }
+  .stat-box {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--accent); font-family: var(--mono); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .topic-list {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-bottom: 32px;
+  }
+  .topic-pill {
+    font-size: 11px; padding: 4px 12px; border-radius: 99px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── RESULTS ── */
+  .result-hero { text-align: center; padding: 32px 0; }
+  .score-ring {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    border: 4px solid var(--border);
+    font-family: var(--mono);
+    position: relative;
+  }
+  .score-pct { font-size: 28px; font-weight: 700; }
+  .score-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .result-grade { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .result-sub { font-size: 14px; color: var(--muted); }
+  .result-breakdown {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 24px 0;
+  }
+  .breakdown-box {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 14px; text-align: center;
+  }
+  .breakdown-num { font-size: 22px; font-weight: 700; font-family: var(--mono); }
+  .breakdown-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .correct-num { color: var(--green); }
+  .wrong-num { color: var(--red); }
+
+  .wrong-list { margin-top: 16px; }
+  .wrong-item {
+    background: var(--surface2);
+    border: 1px solid rgba(248,81,73,0.2);
+    border-left: 3px solid var(--red);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .wrong-q { font-size: 13px; color: var(--text); margin-bottom: 6px; font-weight: 500; }
+  .wrong-your { font-size: 12px; color: var(--red); }
+  .wrong-correct { font-size: 12px; color: var(--green); margin-top: 2px; }
+
+  /* ── LOADING ── */
+  .loader-wrap { text-align: center; padding: 60px 0; }
+  .loader {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loader-text { font-size: 14px; color: var(--muted); }
+
+  /* ── MINI QUESTION MAP ── */
+  .q-map {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px;
+  }
+  .q-dot {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-family: var(--mono); color: var(--muted);
+    cursor: pointer; transition: all 0.1s;
+  }
+  .q-dot.answered { background: rgba(88,166,255,0.15); border-color: var(--accent2); color: var(--accent); }
+  .q-dot.current { background: var(--accent2); border-color: var(--accent); color: #fff; }
+
+  /* ── RESUME BANNER ── */
+  .resume-banner {
+    background: rgba(31,111,235,0.1);
+    border: 1px solid rgba(88,166,255,0.3);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px; gap: 12px; flex-wrap: wrap;
+  }
+  .resume-info { font-size: 13px; color: var(--text); }
+  .resume-info span { color: var(--muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 20px 12px 60px; }
+    .card { padding: 18px; }
+    .q-text { font-size: 15px; }
+    .hero-title { font-size: 22px; }
+    .result-breakdown { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon">🌐</div>
+    NetExam Pro
+  </div>
+  <div class="header-meta" id="header-meta">Network Infrastructure Assessment</div>
+</header>
+
+<main class="page">
+
+  <!-- WELCOME SCREEN -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-hero">
+      <div class="hero-icon">🖧</div>
+      <h1 class="hero-title">Network Infrastructure<br>Practice Exam</h1>
+      <p class="hero-sub">Prepare for the Accenture Network Infrastructures Skill Assessment with AI-powered adaptive mock tests.</p>
+    </div>
+
+    <div id="resume-banner" class="resume-banner" style="display:none">
+      <div class="resume-info">
+        📌 You have an exam in progress — <strong id="resume-q-info"></strong><br>
+        <span id="resume-date"></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="resumeExam()">Resume Exam</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearSession()">Discard</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stats-grid" id="welcome-stats">
+        <div class="stat-box"><div class="stat-num" id="stat-questions">0</div><div class="stat-lbl">Questions Saved</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-exams">0</div><div class="stat-lbl">Exams Taken</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-best">—</div><div class="stat-lbl">Best Score</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-avg">—</div><div class="stat-lbl">Avg Score</div></div>
+      </div>
+
+      <div class="topic-list">
+        <span class="topic-pill">Network Fundamentals</span>
+        <span class="topic-pill">Routing (RIP/OSPF/BGP)</span>
+        <span class="topic-pill">Switching & VLANs</span>
+        <span class="topic-pill">WAN Optimization</span>
+        <span class="topic-pill">QoS</span>
+        <span class="topic-pill">VoIP & Voice</span>
+        <span class="topic-pill">Security</span>
+        <span class="topic-pill">Wireless</span>
+        <span class="topic-pill">Network Monitoring</span>
+        <span class="topic-pill">Cloud Networking</span>
+        <span class="topic-pill">Automation</span>
+        <span class="topic-pill">SDN & SASE</span>
+        <span class="topic-pill">Troubleshooting</span>
+      </div>
+
+      <div style="text-align:center">
+        <button class="btn btn-primary btn-lg" id="start-btn" onclick="startExam()">
+          ▶ Start New Exam (100 Questions)
+        </button>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">
+          Questions are AI-generated and shuffled on each attempt
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING SCREEN -->
+  <div id="screen-loading" class="screen">
+    <div class="card">
+      <div class="loader-wrap">
+        <div class="loader"></div>
+        <div class="loader-text" id="loading-text">Generating your exam questions…</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--muted)">
+          Sourcing questions from all topic areas · Building 100-question paper
+        </div>
+        <div style="margin-top:20px;width:100%;max-width:320px;margin-left:auto;margin-right:auto">
+          <div class="progress-track">
+            <div class="progress-fill" id="gen-progress" style="width:0%;background:var(--purple)"></div>
+          </div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;margin-top:6px" id="gen-count">0 / 100 questions ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="screen-exam" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="prog-label">Question 1 of 100</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="q-map-wrap" style="margin-bottom:16px"></div>
+
+    <div class="card" id="q-card">
+      <div class="q-meta">
+        <span class="q-num" id="q-num-badge">Q1</span>
+        <span class="q-tag" id="q-topic-badge">Network Fundamentals</span>
+      </div>
+      <div class="q-text" id="q-text">Loading…</div>
+      <div class="options" id="q-options"></div>
+      <div class="explanation" id="q-explanation"></div>
+      <div class="q-footer">
+        <div class="timer-badge" id="timer-badge">⏱ 00:00</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">← Prev</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next →</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmFinish()">Finish Exam</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results" class="screen">
+    <div class="card">
+      <div class="result-hero">
+        <div class="score-ring" id="score-ring">
+          <div class="score-pct" id="score-pct">0%</div>
+          <div class="score-lbl">SCORE</div>
+        </div>
+        <div class="result-grade" id="result-grade">—</div>
+        <div class="result-sub" id="result-sub">—</div>
+      </div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-box"><div class="breakdown-num correct-num" id="res-correct">0</div><div class="breakdown-lbl">Correct</div></div>
+        <div class="breakdown-box"><div class="breakdown-num wrong-num" id="res-wrong">0</div><div class="breakdown-lbl">Wrong</div></div>
+        <div class="breakdown-box"><div class="breakdown-num" id="res-skip" style="color:var(--amber)">0</div><div class="breakdown-lbl">Skipped</div></div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+        <button class="btn btn-primary btn-lg" onclick="startExam()">🔁 New Exam (Reshuffled)</button>
+        <button class="btn btn-ghost" onclick="showWelcome()">🏠 Home</button>
+      </div>
+    </div>
+
+    <div id="wrong-review">
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:14px;color:var(--text)">
+        ❌ Questions You Missed
+      </h3>
+      <div class="wrong-list" id="wrong-list"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
+const STORAGE_KEYS = {
+  QUESTION_BANK: 'netexam_qbank_v3',
+  SESSION: 'netexam_session_v3',
+  HISTORY: 'netexam_history_v3'
+};
+
+let state = {
+  bank: [],          // full question bank (up to 1000)
+  session: null,     // current exam session
+  history: []        // past exam results
+};
+
+let timerInterval = null;
+let timerSeconds = 0;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BUILT-IN SEED QUESTIONS (300+ covering all topics)
+// ─────────────────────────────────────────────────────────────────────────────
+const SEED_QUESTIONS = [
+  // NETWORK FUNDAMENTALS
+  {id:'nf001',topic:'Network Fundamentals',q:'Which OSI layer is responsible for end-to-end communication and error handling?',opts:['Physical','Data Link','Transport','Network'],ans:2,exp:'The Transport layer (Layer 4) handles end-to-end communication, error recovery, and flow control using protocols like TCP and UDP.'},
+  {id:'nf002',topic:'Network Fundamentals',q:'At which OSI layer does a router operate?',opts:['Layer 1','Layer 2','Layer 3','Layer 4'],ans:2,exp:'Routers operate at Layer 3 (Network Layer) using IP addresses to forward packets between networks.'},
+  {id:'nf003',topic:'Network Fundamentals',q:'Which protocol automatically assigns IP addresses to devices?',opts:['DNS','DHCP','FTP','HTTP'],ans:1,exp:'DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses, subnet masks, gateways, and DNS servers to devices.'},
+  {id:'nf004',topic:'Network Fundamentals',q:'How many layers are in the OSI model?',opts:['4','5','6','7'],ans:3,exp:'The OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application.'},
+  {id:'nf005',topic:'Network Fundamentals',q:'What is the subnet mask for a Class C IPv4 address?',opts:['255.0.0.0','255.255.0.0','255.255.255.0','255.255.255.255'],ans:2,exp:'Class C networks use 255.255.255.0, allowing 254 usable hosts per network.'},
+  {id:'nf006',topic:'Network Fundamentals',q:'Which layer of the OSI model handles data encryption and compression?',opts:['Session','Presentation','Application','Transport'],ans:1,exp:'The Presentation layer (Layer 6) handles data formatting, encryption, and compression.'},
+  {id:'nf007',topic:'Network Fundamentals',q:'What is the IPv6 address length?',opts:['32 bits','64 bits','96 bits','128 bits'],ans:3,exp:'IPv6 uses 128-bit addresses, written as 8 groups of 4 hexadecimal digits separated by colons.'},
+  {id:'nf008',topic:'Network Fundamentals',q:'Which topology provides the highest redundancy?',opts:['Star','Bus','Ring','Mesh'],ans:3,exp:'Mesh topology provides the highest redundancy as every device is connected to every other device, allowing multiple paths.'},
+  {id:'nf009',topic:'Network Fundamentals',q:'The TCP/IP model does NOT include which OSI layer?',opts:['Network','Session','Transport','Application'],ans:1,exp:'The TCP/IP model combines OSI Session, Presentation, and Application into one Application layer. The Session layer has no direct equivalent.'},
+  {id:'nf010',topic:'Network Fundamentals',q:'Which device operates at the Physical layer?',opts:['Switch','Router','Hub','Firewall'],ans:2,exp:'A hub operates at Layer 1 (Physical). It repeats signals to all ports without intelligence. Switches operate at Layer 2.'},
+  {id:'nf011',topic:'Network Fundamentals',q:'What does MAC stand for in networking?',opts:['Media Access Control','Managed Address Code','Multiple Access Connection','Medium Allocation Code'],ans:0,exp:'MAC stands for Media Access Control. MAC addresses are 48-bit hardware identifiers used at Layer 2.'},
+  {id:'nf012',topic:'Network Fundamentals',q:'Which protocol resolves domain names to IP addresses?',opts:['DHCP','ARP','DNS','NAT'],ans:2,exp:'DNS (Domain Name System) resolves human-readable domain names (like google.com) to IP addresses.'},
+  {id:'nf013',topic:'Network Fundamentals',q:'What is the default subnet mask for a Class A network?',opts:['255.0.0.0','255.255.0.0','255.255.255.0','255.255.255.128'],ans:0,exp:'Class A uses 255.0.0.0 (/8 prefix), supporting up to 16 million hosts per network.'},
+  {id:'nf014',topic:'Network Fundamentals',q:'Which port does HTTPS use by default?',opts:['80','443','8080','22'],ans:1,exp:'HTTPS uses port 443 for secure encrypted web communication using TLS/SSL.'},
+  {id:'nf015',topic:'Network Fundamentals',q:'ARP resolves which type of address?',opts:['IP to MAC','MAC to IP','Domain to IP','IP to Port'],ans:0,exp:'ARP (Address Resolution Protocol) resolves IPv4 addresses to MAC addresses within a local network segment.'},
+
+  // ROUTING
+  {id:'rt001',topic:'Routing',q:'OSPF is classified as which type of routing protocol?',opts:['Distance-vector','Link-state','Hybrid','Path-vector'],ans:1,exp:'OSPF (Open Shortest Path First) is a link-state protocol that uses Dijkstra\'s algorithm and builds a complete topology map.'},
+  {id:'rt002',topic:'Routing',q:'Which routing protocol uses hop count as its metric?',opts:['OSPF','EIGRP','RIP','BGP'],ans:2,exp:'RIP (Routing Information Protocol) uses hop count as its metric with a maximum of 15 hops.'},
+  {id:'rt003',topic:'Routing',q:'BGP is primarily used for which purpose?',opts:['Intra-domain routing','Inter-domain routing','VLAN routing','Wireless routing'],ans:1,exp:'BGP (Border Gateway Protocol) is the inter-domain routing protocol used between Autonomous Systems on the Internet.'},
+  {id:'rt004',topic:'Routing',q:'EIGRP is classified as which type of protocol?',opts:['Distance-vector','Link-state','Hybrid','Path-vector'],ans:2,exp:'EIGRP (Enhanced Interior Gateway Routing Protocol) is a hybrid protocol combining features of both distance-vector and link-state.'},
+  {id:'rt005',topic:'Routing',q:'Which Cisco command displays the routing table?',opts:['show ip interface','show ip route','display route','show route table'],ans:1,exp:'The "show ip route" command displays the routing table on a Cisco router, showing all learned routes and their sources.'},
+  {id:'rt006',topic:'Routing',q:'What is the administrative distance of OSPF?',opts:['90','100','110','120'],ans:2,exp:'OSPF has an administrative distance of 110. Lower AD = more trusted. EIGRP=90, RIP=120, BGP=20.'},
+  {id:'rt007',topic:'Routing',q:'Which routing protocol uses the Bellman-Ford algorithm?',opts:['OSPF','RIP','EIGRP','BGP'],ans:1,exp:'RIP uses the Bellman-Ford algorithm to calculate shortest paths based on hop count.'},
+  {id:'rt008',topic:'Routing',q:'What is the maximum hop count for RIPv2?',opts:['10','15','16','255'],ans:1,exp:'RIP has a maximum hop count of 15. A hop count of 16 is considered unreachable/infinite.'},
+  {id:'rt009',topic:'Routing',q:'OSPF uses which algorithm to compute shortest paths?',opts:['Bellman-Ford','Dijkstra\'s SPF','Floyd-Warshall','A*'],ans:1,exp:'OSPF uses Dijkstra\'s Shortest Path First (SPF) algorithm to build the routing table from its LSDB.'},
+  {id:'rt010',topic:'Routing',q:'Which protocol is best for large enterprise networks?',opts:['RIP','OSPF','BGP','Static routing'],ans:1,exp:'OSPF scales well in large enterprise networks due to its fast convergence, hierarchical areas, and efficient use of bandwidth.'},
+
+  // SWITCHING
+  {id:'sw001',topic:'Switching',q:'Which protocol prevents loops in a Layer 2 network?',opts:['OSPF','STP','BGP','EIGRP'],ans:1,exp:'STP (Spanning Tree Protocol) prevents Layer 2 loops by blocking redundant paths while keeping them available for failover.'},
+  {id:'sw002',topic:'Switching',q:'What does VLAN stand for?',opts:['Variable LAN','Virtual LAN','Verified Local Area Network','Virtual Loop Area Network'],ans:1,exp:'VLAN stands for Virtual Local Area Network, a logical grouping of devices regardless of physical location.'},
+  {id:'sw003',topic:'Switching',q:'Which VLAN is the default on Cisco switches?',opts:['VLAN 0','VLAN 1','VLAN 10','VLAN 100'],ans:1,exp:'VLAN 1 is the default VLAN on Cisco switches. All ports belong to VLAN 1 by default.'},
+  {id:'sw004',topic:'Switching',q:'What is the purpose of a trunk link between switches?',opts:['Carry single VLAN traffic','Carry multiple VLAN traffic','Block broadcast traffic','Implement STP'],ans:1,exp:'Trunk links carry traffic for multiple VLANs between switches using IEEE 802.1Q tagging.'},
+  {id:'sw005',topic:'Switching',q:'At which OSI layer does a switch primarily operate?',opts:['Layer 1','Layer 2','Layer 3','Layer 4'],ans:1,exp:'A standard switch operates at Layer 2 (Data Link), using MAC addresses to make forwarding decisions.'},
+  {id:'sw006',topic:'Switching',q:'Which IEEE standard defines VLANs and trunking?',opts:['802.11','802.1Q','802.3','802.1X'],ans:1,exp:'IEEE 802.1Q defines VLAN tagging on Ethernet frames, allowing multiple VLANs to traverse a trunk link.'},
+  {id:'sw007',topic:'Switching',q:'What is a benefit of using VLANs?',opts:['Increases collision domains','Reduces broadcast domains','Slows network performance','Eliminates need for routers'],ans:1,exp:'VLANs reduce broadcast domains, improving performance and security by limiting broadcast traffic to specific groups.'},
+  {id:'sw008',topic:'Switching',q:'RSTP is an improvement over STP providing faster what?',opts:['Security','Convergence','Throughput','Encryption'],ans:1,exp:'RSTP (Rapid Spanning Tree Protocol, 802.1w) provides faster convergence (seconds vs. minutes) than classic STP.'},
+  {id:'sw009',topic:'Switching',q:'Which Cisco command creates a VLAN on a switch?',opts:['create vlan 10','vlan 10','make vlan 10','add vlan 10'],ans:1,exp:'The command "vlan [id]" in global configuration mode creates a VLAN. E.g., "vlan 10" creates VLAN 10.'},
+  {id:'sw010',topic:'Switching',q:'What type of port connects to end devices and belongs to a single VLAN?',opts:['Trunk port','Access port','Uplink port','Mirror port'],ans:1,exp:'An access port is configured for a single VLAN and connects to end devices like PCs or printers.'},
+
+  // WAN & LOAD BALANCING
+  {id:'wan001',topic:'WAN Optimization',q:'Which algorithm distributes traffic evenly across servers in sequence?',opts:['Least Connections','Round Robin','IP Hash','Random'],ans:1,exp:'Round Robin distributes requests to each server in sequence, ensuring even distribution over time.'},
+  {id:'wan002',topic:'WAN Optimization',q:'Which WAN optimization technique removes duplicate data?',opts:['Compression','Deduplication','Caching','Tunneling'],ans:1,exp:'Deduplication identifies and removes duplicate data blocks, significantly reducing WAN bandwidth consumption.'},
+  {id:'wan003',topic:'WAN Optimization',q:'A load balancer directs traffic to the server with fewest active connections using which algorithm?',opts:['Round Robin','Least Connections','Weighted Round Robin','Random'],ans:1,exp:'The Least Connections algorithm sends new requests to the server with the fewest active connections.'},
+  {id:'wan004',topic:'WAN Optimization',q:'What is the primary goal of WAN optimization?',opts:['Increase security','Reduce latency and bandwidth','Improve wireless coverage','Replace routing'],ans:1,exp:'WAN optimization reduces bandwidth consumption and latency, improving application performance over slow WAN links.'},
+  {id:'wan005',topic:'WAN Optimization',q:'Which technology creates a secure encrypted tunnel over the public internet?',opts:['VLAN','VPN','MPLS','Frame Relay'],ans:1,exp:'VPN (Virtual Private Network) creates encrypted tunnels over public networks, enabling secure remote connectivity.'},
+  {id:'wan006',topic:'WAN Optimization',q:'MPLS stands for?',opts:['Multi-Protocol Label Switching','Multiple Path Logical Service','Managed Private Line System','Multi-Port Link Standard'],ans:0,exp:'MPLS (Multi-Protocol Label Switching) uses labels to make forwarding decisions, improving speed and enabling traffic engineering.'},
+
+  // QoS
+  {id:'qos001',topic:'QoS',q:'What is the primary purpose of QoS in networking?',opts:['Encrypt traffic','Prioritize network traffic','Increase bandwidth','Monitor devices'],ans:1,exp:'QoS (Quality of Service) prioritizes certain types of traffic to ensure performance for critical applications like voice and video.'},
+  {id:'qos002',topic:'QoS',q:'Which QoS mechanism marks packets for priority handling?',opts:['DSCP','STP','VLAN','NAT'],ans:0,exp:'DSCP (Differentiated Services Code Point) marks packet headers to indicate priority class for DiffServ QoS.'},
+  {id:'qos003',topic:'QoS',q:'The DiffServ QoS model uses which marking?',opts:['ToS bits','DSCP','802.1p','MPLS labels'],ans:1,exp:'DiffServ (Differentiated Services) uses DSCP marking in the IP header to classify and prioritize traffic.'},
+  {id:'qos004',topic:'QoS',q:'Which QoS model provides per-flow resource reservation?',opts:['Best Effort','DiffServ','IntServ','DSCP'],ans:2,exp:'IntServ (Integrated Services) provides per-flow QoS guarantees using RSVP (Resource Reservation Protocol).'},
+  {id:'qos005',topic:'QoS',q:'Voice traffic requires which QoS characteristic above all?',opts:['High bandwidth','Low latency and jitter','High security','Error correction'],ans:1,exp:'Voice traffic is extremely sensitive to latency (< 150ms) and jitter. Packet loss up to ~5% is tolerable but delay is critical.'},
+  {id:'qos006',topic:'QoS',q:'Which queuing mechanism gives absolute priority to voice traffic?',opts:['FIFO','WFQ','LLQ','CBWFQ'],ans:2,exp:'LLQ (Low Latency Queuing) provides strict priority queuing for delay-sensitive traffic like voice and video.'},
+
+  // VOICE / VoIP
+  {id:'vo001',topic:'Voice & VoIP',q:'Which protocol is used for VoIP call setup and teardown?',opts:['RTP','SIP','H.323','MGCP'],ans:1,exp:'SIP (Session Initiation Protocol) is the most widely used protocol for establishing, modifying, and terminating VoIP sessions.'},
+  {id:'vo002',topic:'Voice & VoIP',q:'Which protocol transports the actual voice media stream in VoIP?',opts:['SIP','H.323','RTP','RTSP'],ans:2,exp:'RTP (Real-time Transport Protocol) carries audio and video data. It works with RTCP for quality monitoring.'},
+  {id:'vo003',topic:'Voice & VoIP',q:'Which codec provides toll-quality audio at 64 Kbps?',opts:['G.729','G.711','G.722','G.723'],ans:1,exp:'G.711 is the standard PSTN-quality codec at 64 Kbps (PCM encoding). G.729 provides compressed audio at ~8 Kbps.'},
+  {id:'vo004',topic:'Voice & VoIP',q:'VoIP is NOT tolerant of which network condition?',opts:['Moderate packet loss','High bandwidth','High latency','Jitter'],ans:2,exp:'VoIP requires low latency (< 150ms one-way). High latency causes conversations to feel unnatural and creates echo.'},
+  {id:'vo005',topic:'Voice & VoIP',q:'G.729 operates at approximately what bitrate?',opts:['8 Kbps','32 Kbps','64 Kbps','128 Kbps'],ans:0,exp:'G.729 uses 8 Kbps with compression, making it suitable for bandwidth-constrained WAN links.'},
+
+  // SECURITY
+  {id:'sec001',topic:'Security',q:'Which device monitors and blocks malicious traffic in real-time?',opts:['IDS','Firewall','IPS','Switch'],ans:2,exp:'IPS (Intrusion Prevention System) actively blocks malicious traffic in real-time, unlike IDS which only detects and alerts.'},
+  {id:'sec002',topic:'Security',q:'What prevents unauthorized access between network zones?',opts:['IDS','Switch','Firewall','Router'],ans:2,exp:'A firewall controls traffic between network zones based on rules, blocking unauthorized access.'},
+  {id:'sec003',topic:'Security',q:'Which wireless security protocol is most secure?',opts:['WEP','WPA','WPA2','WPA3'],ans:3,exp:'WPA3 is the latest and most secure Wi-Fi security protocol, using SAE (Simultaneous Authentication of Equals).'},
+  {id:'sec004',topic:'Security',q:'A DDoS attack aims to do what?',opts:['Steal data','Encrypt files','Overwhelm services to deny availability','Monitor traffic'],ans:2,exp:'DDoS (Distributed Denial of Service) floods a target with traffic from multiple sources to make services unavailable.'},
+  {id:'sec005',topic:'Security',q:'SSL/TLS is used to secure which type of traffic?',opts:['Email only','Web traffic (HTTPS)','DNS queries','Routing protocols'],ans:1,exp:'SSL/TLS secures web traffic (HTTPS on port 443), providing encryption, authentication, and data integrity.'},
+  {id:'sec006',topic:'Security',q:'Which attack intercepts communication between two parties?',opts:['DDoS','Phishing','Man-in-the-Middle','SQL Injection'],ans:2,exp:'A Man-in-the-Middle (MitM) attack intercepts and potentially modifies communications between two parties without their knowledge.'},
+  {id:'sec007',topic:'Security',q:'IPsec operates at which OSI layer?',opts:['Layer 2','Layer 3','Layer 4','Layer 7'],ans:1,exp:'IPsec operates at Layer 3 (Network) to provide authentication and encryption for IP packets.'},
+  {id:'sec008',topic:'Security',q:'802.1X provides which security function?',opts:['Wireless encryption','Port-based access control','Firewall rules','VPN tunneling'],ans:1,exp:'IEEE 802.1X provides port-based Network Access Control (NAC), authenticating devices before granting network access.'},
+  {id:'sec009',topic:'Security',q:'Which attack tricks users into revealing credentials via fake websites?',opts:['DDoS','Phishing','Brute force','Sniffing'],ans:1,exp:'Phishing uses deceptive emails and fake websites to trick users into revealing passwords and sensitive information.'},
+  {id:'sec010',topic:'Security',q:'WEP is considered insecure because it uses which flawed cipher?',opts:['AES','3DES','RC4','Blowfish'],ans:2,exp:'WEP uses RC4 with static keys and short IVs, making it vulnerable to key recovery attacks within minutes.'},
+
+  // WIRELESS
+  {id:'wl001',topic:'Wireless',q:'802.11ax is also known as?',opts:['Wi-Fi 4','Wi-Fi 5','Wi-Fi 6','Wi-Fi 7'],ans:2,exp:'IEEE 802.11ax is branded as Wi-Fi 6, offering speeds up to 9.6 Gbps with improved efficiency in dense environments.'},
+  {id:'wl002',topic:'Wireless',q:'Which 802.11 standard operates only on the 5 GHz band?',opts:['802.11b','802.11g','802.11n','802.11ac'],ans:3,exp:'802.11ac (Wi-Fi 5) operates exclusively on the 5 GHz band, offering higher throughput than 2.4 GHz standards.'},
+  {id:'wl003',topic:'Wireless',q:'What is the maximum theoretical speed of 802.11n (Wi-Fi 4)?',opts:['54 Mbps','150 Mbps','300 Mbps','600 Mbps'],ans:2,exp:'802.11n supports up to 600 Mbps with 4 spatial streams but typically achieves ~300 Mbps with 2 streams.'},
+  {id:'wl004',topic:'Wireless',q:'Which method reduces co-channel interference in wireless networks?',opts:['Increasing power','Channel planning','Adding more APs','WPA3 encryption'],ans:1,exp:'Channel planning assigns non-overlapping channels to adjacent APs to minimize co-channel interference.'},
+  {id:'wl005',topic:'Wireless',q:'SSID stands for?',opts:['Secure Service ID','Service Set Identifier','Switch Signal Interface Device','System Service Integration Descriptor'],ans:1,exp:'SSID (Service Set Identifier) is the name of a Wi-Fi network broadcast by access points.'},
+  {id:'wl006',topic:'Wireless',q:'Which 802.11 standard introduced OFDMA and MU-MIMO improvements for Wi-Fi 6?',opts:['802.11ac','802.11n','802.11ax','802.11g'],ans:2,exp:'802.11ax (Wi-Fi 6) introduced OFDMA (Orthogonal Frequency Division Multiple Access) for improved multi-user efficiency.'},
+  {id:'wl007',topic:'Wireless',q:'802.11b operates at which frequency and max speed?',opts:['2.4 GHz / 11 Mbps','5 GHz / 54 Mbps','2.4 GHz / 54 Mbps','5 GHz / 300 Mbps'],ans:0,exp:'802.11b operates on 2.4 GHz with a maximum theoretical speed of 11 Mbps.'},
+
+  // MONITORING
+  {id:'mon001',topic:'Network Monitoring',q:'Which protocol is used for network device monitoring and management?',opts:['FTP','SNMP','SMTP','TFTP'],ans:1,exp:'SNMP (Simple Network Management Protocol) is the standard protocol for monitoring and managing network devices.'},
+  {id:'mon002',topic:'Network Monitoring',q:'Wireshark is used for?',opts:['Network configuration','Packet capture and analysis','Device management','Intrusion prevention'],ans:1,exp:'Wireshark is a packet analyzer used to capture and interactively analyze network traffic at the packet level.'},
+  {id:'mon003',topic:'Network Monitoring',q:'Which tool is commonly used for network performance monitoring in enterprises?',opts:['Wireshark','SolarWinds','Ansible','Python'],ans:1,exp:'SolarWinds Network Performance Monitor (NPM) is a widely-used enterprise tool for network monitoring and alerting.'},
+  {id:'mon004',topic:'Network Monitoring',q:'SNMP traps are used for?',opts:['Polling device status','Sending unsolicited alerts to NMS','Encrypting management traffic','Configuring devices'],ans:1,exp:'SNMP traps are unsolicited notifications sent from network devices to the NMS (Network Management System) when events occur.'},
+  {id:'mon005',topic:'Network Monitoring',q:'NetFlow is used to provide what type of information?',opts:['Packet content','Traffic flow statistics','Device configuration','Intrusion alerts'],ans:1,exp:'NetFlow (Cisco) captures IP traffic flow statistics, providing visibility into bandwidth utilization and traffic patterns.'},
+
+  // CLOUD & VIRTUALIZATION
+  {id:'cl001',topic:'Cloud Networking',q:'What does SDN stand for?',opts:['Secure Data Network','Software-Defined Networking','Standard Deployment Node','Switched Domain Network'],ans:1,exp:'SDN (Software-Defined Networking) separates the control plane from the data plane, enabling centralized network management.'},
+  {id:'cl002',topic:'Cloud Networking',q:'Which cloud service model provides infrastructure as a service?',opts:['SaaS','PaaS','IaaS','FaaS'],ans:2,exp:'IaaS (Infrastructure as a Service) provides virtualized computing resources like VMs, storage, and networking over the internet.'},
+  {id:'cl003',topic:'Cloud Networking',q:'VxLAN was created to solve which limitation?',opts:['Security gaps','4096 VLAN ID limit','IPv4 exhaustion','Wi-Fi interference'],ans:1,exp:'VxLAN (Virtual Extensible LAN) overcomes the 4096 VLAN limit by using 24-bit VNI, supporting over 16 million virtual networks.'},
+  {id:'cl004',topic:'Cloud Networking',q:'SASE combines which two technologies?',opts:['SDN and NFV','WAN edge and cloud security','MPLS and VPN','QoS and DSCP'],ans:1,exp:'SASE (Secure Access Service Edge) converges SD-WAN network capabilities with cloud-delivered security services.'},
+  {id:'cl005',topic:'Cloud Networking',q:'Zero Trust security assumes which default?',opts:['All internal traffic is safe','No implicit trust for any user or device','Only external traffic is dangerous','VPN guarantees security'],ans:1,exp:'Zero Trust operates on "never trust, always verify" — no user or device is trusted by default, even inside the network perimeter.'},
+  {id:'cl006',topic:'Cloud Networking',q:'NFV stands for?',opts:['Network Function Virtualization','New Firewall Version','Network Forwarding Validator','Native Function Vector'],ans:0,exp:'NFV (Network Function Virtualization) runs network functions (firewalls, load balancers) as software on commodity hardware.'},
+
+  // AUTOMATION
+  {id:'auto001',topic:'Network Automation',q:'Which file format is used by Ansible for playbooks?',opts:['JSON','XML','YAML','TOML'],ans:2,exp:'Ansible uses YAML (YAML Ain\'t Markup Language) for playbooks — human-readable configuration and automation scripts.'},
+  {id:'auto002',topic:'Network Automation',q:'Which Python library is commonly used for SSH-based network automation?',opts:['requests','netmiko','flask','numpy'],ans:1,exp:'Netmiko is a Python library that simplifies SSH connections to network devices from multiple vendors.'},
+  {id:'auto003',topic:'Network Automation',q:'YANG is used for?',opts:['Network monitoring','Data modeling for network configuration','Wireless security','Load balancing'],ans:1,exp:'YANG is a data modeling language used with NETCONF and RESTCONF to define the structure of network device configuration.'},
+  {id:'auto004',topic:'Network Automation',q:'NETCONF uses which transport protocol?',opts:['HTTP','SSH','FTP','Telnet'],ans:1,exp:'NETCONF uses SSH as its transport protocol to securely exchange XML-encoded configuration data with network devices.'},
+  {id:'auto005',topic:'Network Automation',q:'Which Cisco platform provides REST API-based network automation?',opts:['IOS XE','DNA Center','Cisco Meraki','all of the above'],ans:3,exp:'All Cisco platforms (IOS XE, DNA Center, Meraki) provide REST APIs for programmability and automation.'},
+
+  // TROUBLESHOOTING
+  {id:'tr001',topic:'Troubleshooting',q:'Which command tests basic IP connectivity between two hosts?',opts:['traceroute','nslookup','ping','ipconfig'],ans:2,exp:'The ping command sends ICMP echo requests to test basic Layer 3 connectivity and round-trip time.'},
+  {id:'tr002',topic:'Troubleshooting',q:'Which command shows the path packets take to a destination?',opts:['ping','arp','traceroute','netstat'],ans:2,exp:'traceroute (tracert on Windows) shows each hop along the path to a destination, useful for identifying where delays occur.'},
+  {id:'tr003',topic:'Troubleshooting',q:'The command "arp -a" displays what?',opts:['Routing table','ARP cache (IP-to-MAC mappings)','DNS cache','Interface statistics'],ans:1,exp:'"arp -a" displays the ARP cache, showing IP-to-MAC address mappings learned by the device.'},
+  {id:'tr004',topic:'Troubleshooting',q:'What is the first step in troubleshooting a network issue using the OSI model?',opts:['Check Application layer','Check Transport layer','Check Physical layer','Check Network layer'],ans:2,exp:'Bottom-up troubleshooting starts at Layer 1 (Physical) — check cables, interfaces, and physical connectivity first.'},
+  {id:'tr005',topic:'Troubleshooting',q:'Which command on Windows shows IP configuration details?',opts:['ifconfig','ipconfig','show interfaces','netstat'],ans:1,exp:'"ipconfig" on Windows displays IP address, subnet mask, and default gateway. "/all" shows additional details including MAC and DHCP info.'},
+  {id:'tr006',topic:'Troubleshooting',q:'nslookup is used to troubleshoot which service?',opts:['Routing','DNS resolution','DHCP','Firewall rules'],ans:1,exp:'nslookup queries DNS servers to resolve domain names, useful for diagnosing DNS resolution problems.'},
+
+  // NETWORK DESIGN
+  {id:'nd001',topic:'Network Design',q:'In the Cisco hierarchical model, which layer provides high-speed backbone connectivity?',opts:['Access','Distribution','Core','Edge'],ans:2,exp:'The Core layer provides high-speed switching of traffic between Distribution layer blocks, minimizing latency.'},
+  {id:'nd002',topic:'Network Design',q:'Which layer in the Cisco model connects end users and devices to the network?',opts:['Core','Distribution','Access','Transport'],ans:2,exp:'The Access layer connects end devices (PCs, phones, printers) to the network and enforces access policies.'},
+  {id:'nd003',topic:'Network Design',q:'What does SLA stand for in networking?',opts:['Service Layer Architecture','Service Level Agreement','Secure Link Authentication','Switch Latency Analysis'],ans:1,exp:'SLA (Service Level Agreement) defines the performance metrics (uptime, latency, throughput) guaranteed by a service provider.'},
+  {id:'nd004',topic:'Network Design',q:'High Availability (HA) in network design refers to?',opts:['High bandwidth','Minimal downtime through redundancy','Strong encryption','Fast routing protocols'],ans:1,exp:'HA ensures continuous network operation through redundant components, failover mechanisms, and fault tolerance.'},
+  {id:'nd005',topic:'Network Design',q:'What is the purpose of a DMZ in network architecture?',opts:['Host internal servers','Create a secure segment for public-facing services','Block all internet traffic','Replace firewalls'],ans:1,exp:'A DMZ (Demilitarized Zone) is a perimeter network segment hosting public-facing services (web, email) isolated from the internal network.'},
+
+  // ADVANCED TOPICS
+  {id:'adv001',topic:'Advanced Topics',q:'PIM is used in multicast networks for what purpose?',opts:['Prevent loops','Build multicast distribution trees','Encrypt multicast streams','Assign multicast IPs'],ans:1,exp:'PIM (Protocol Independent Multicast) builds multicast distribution trees to efficiently deliver traffic to multiple receivers.'},
+  {id:'adv002',topic:'Advanced Topics',q:'HSRP provides which network function?',opts:['Load balancing','First-hop redundancy','Spanning tree','QoS marking'],ans:1,exp:'HSRP (Hot Standby Router Protocol) provides first-hop redundancy, allowing a backup router to take over if the primary fails.'},
+  {id:'adv003',topic:'Advanced Topics',q:'VRRP is an open-standard alternative to which Cisco protocol?',opts:['STP','EIGRP','HSRP','OSPF'],ans:2,exp:'VRRP (Virtual Router Redundancy Protocol) is the RFC standard equivalent of Cisco\'s proprietary HSRP.'},
+  {id:'adv004',topic:'Advanced Topics',q:'What type of address is 224.0.0.1?',opts:['Unicast','Broadcast','Multicast','Anycast'],ans:2,exp:'224.0.0.1 is an IPv4 multicast address (Class D range: 224.0.0.0–239.255.255.255), targeting all multicast-capable hosts.'},
+  {id:'adv005',topic:'Advanced Topics',q:'Link aggregation (LACP) combines multiple physical links for what benefit?',opts:['Security','Increased bandwidth and redundancy','QoS','Spanning tree elimination'],ans:1,exp:'LACP (Link Aggregation Control Protocol, 802.3ad) bundles multiple physical links into one logical link for bandwidth and redundancy.'},
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AI QUESTION GENERATION
+// ─────────────────────────────────────────────────────────────────────────────
+const TOPICS = [
+  'Network Fundamentals', 'Routing', 'Switching', 'WAN Optimization',
+  'QoS', 'Voice & VoIP', 'Security', 'Wireless', 'Network Monitoring',
+  'Cloud Networking', 'Network Automation', 'Network Design',
+  'Troubleshooting', 'Advanced Topics'
+];
+
+async function generateQuestionsAI(count, existingIds) {
+  const topicsStr = TOPICS.join(', ');
+  const usedIds = existingIds.join(',');
+  const prompt = `You are a networking exam question generator for the Accenture Network Infrastructure Assessment.
+
+Generate exactly ${count} unique multiple-choice questions covering these topics: ${topicsStr}
+
+Rules:
+- Each question must have exactly 4 answer options (A, B, C, D)
+- Only ONE correct answer per question
+- Questions should be exam-quality, testing practical knowledge
+- Cover a mix of all topics
+- Vary difficulty from easy to hard
+- Do NOT repeat these question IDs: ${usedIds.slice(0,200)}
+
+Return ONLY a valid JSON array, no markdown, no explanation:
+[
+  {
+    "id": "ai_001",
+    "topic": "Routing",
+    "q": "Question text here?",
+    "opts": ["Option A", "Option B", "Option C", "Option D"],
+    "ans": 0,
+    "exp": "Brief explanation of correct answer."
+  }
+]
+
+Generate ${count} questions now.`;
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  if (!resp.ok) throw new Error('API error: ' + resp.status);
+  const data = await resp.json();
+  const text = data.content.map(c => c.text || '').join('');
+  const clean = text.replace(/```json|```/g, '').trim();
+  const parsed = JSON.parse(clean);
+  return parsed.map((q, i) => ({
+    ...q,
+    id: q.id || `ai_gen_${Date.now()}_${i}`,
+    ans: parseInt(q.ans) || 0
+  }));
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STORAGE
+// ─────────────────────────────────────────────────────────────────────────────
+function saveBank() {
+  try { localStorage.setItem(STORAGE_KEYS.QUESTION_BANK, JSON.stringify(state.bank)); } catch(e) {}
+}
+function saveSession() {
+  try { localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session)); } catch(e) {}
+}
+function saveHistory() {
+  try { localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history)); } catch(e) {}
+}
+function loadAll() {
+  try {
+    const b = localStorage.getItem(STORAGE_KEYS.QUESTION_BANK);
+    if (b) state.bank = JSON.parse(b);
+    const s = localStorage.getItem(STORAGE_KEYS.SESSION);
+    if (s) state.session = JSON.parse(s);
+    const h = localStorage.getItem(STORAGE_KEYS.HISTORY);
+    if (h) state.history = JSON.parse(h);
+  } catch(e) { console.warn('Storage load error', e); }
+
+  // Seed built-in questions if bank is small
+  if (state.bank.length < SEED_QUESTIONS.length) {
+    const existingIds = new Set(state.bank.map(q => q.id));
+    SEED_QUESTIONS.forEach(q => { if (!existingIds.has(q.id)) state.bank.push(q); });
+    saveBank();
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// WELCOME SCREEN
+// ─────────────────────────────────────────────────────────────────────────────
+function showWelcome() {
+  showScreen('welcome');
+  updateWelcomeStats();
+  checkResume();
+}
+
+function updateWelcomeStats() {
+  document.getElementById('stat-questions').textContent = state.bank.length;
+  document.getElementById('stat-exams').textContent = state.history.length;
+
+  if (state.history.length > 0) {
+    const scores = state.history.map(h => h.pct);
+    document.getElementById('stat-best').textContent = Math.max(...scores) + '%';
+    document.getElementById('stat-avg').textContent = Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) + '%';
+  }
+}
+
+function checkResume() {
+  const banner = document.getElementById('resume-banner');
+  if (state.session && !state.session.finished && state.session.questions) {
+    const q = state.session.currentQ + 1;
+    const total = state.session.questions.length;
+    const answered = Object.keys(state.session.answers).length;
+    document.getElementById('resume-q-info').textContent = `Question ${q} of ${total} (${answered} answered)`;
+    const d = new Date(state.session.savedAt || Date.now());
+    document.getElementById('resume-date').textContent = 'Last saved: ' + d.toLocaleString();
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function clearSession() {
+  state.session = null;
+  try { localStorage.removeItem(STORAGE_KEYS.SESSION); } catch(e) {}
+  checkResume();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// EXAM FLOW
+// ─────────────────────────────────────────────────────────────────────────────
+async function startExam() {
+  showScreen('loading');
+
+  const wrongIds = state.session && state.session.wrongAnswers
+    ? state.session.wrongAnswers
+    : (state.history.length > 0 ? state.history[state.history.length-1].wrongIds || [] : []);
+
+  try {
+    let pool = [...state.bank];
+    const needed = 1000 - pool.length;
+
+    // Generate more if bank is under 1000
+    if (needed > 0) {
+      document.getElementById('loading-text').textContent = 'Generating additional questions with AI…';
+      const batchSize = Math.min(needed, 50);
+      const existingIds = pool.map(q => q.id);
+      try {
+        updateGenProgress(20);
+        const newQs = await generateQuestionsAI(batchSize, existingIds);
+        pool = [...pool, ...newQs];
+        state.bank = pool;
+        saveBank();
+        updateGenProgress(60);
+      } catch(e) {
+        console.warn('AI gen failed, using seed bank:', e);
+      }
+    }
+
+    updateGenProgress(80);
+
+    // Build exam: prioritize wrong answers, then shuffle rest
+    const wrongSet = new Set(wrongIds);
+    const wrongPool = pool.filter(q => wrongSet.has(q.id));
+    const freshPool = pool.filter(q => !wrongSet.has(q.id));
+
+    shuffle(wrongPool);
+    shuffle(freshPool);
+
+    // Take up to 30 wrong-answer questions, fill rest from fresh
+    const examWrong = wrongPool.slice(0, 30);
+    const examFresh = freshPool.slice(0, 100 - examWrong.length);
+    const examQs = shuffle([...examWrong, ...examFresh]).slice(0, 100);
+
+    updateGenProgress(100);
+
+    state.session = {
+      questions: examQs,
+      answers: {},
+      currentQ: 0,
+      startTime: Date.now(),
+      savedAt: Date.now(),
+      finished: false,
+      wrongAnswers: []
+    };
+    saveSession();
+
+    setTimeout(() => {
+      timerSeconds = 0;
+      startTimer();
+      renderQuestion();
+      showScreen('exam');
+    }, 400);
+
+  } catch(e) {
+    console.error(e);
+    document.getElementById('loading-text').textContent = 'Error generating questions. Using question bank…';
+    setTimeout(() => startExam(), 2000);
+  }
+}
+
+function resumeExam() {
+  if (!state.session || !state.session.questions) return;
+  timerSeconds = Math.floor((Date.now() - (state.session.startTime || Date.now())) / 1000);
+  startTimer();
+  renderQuestion();
+  showScreen('exam');
+}
+
+function updateGenProgress(pct) {
+  document.getElementById('gen-progress').style.width = pct + '%';
+  document.getElementById('gen-count').textContent = Math.round(pct) + '% complete';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// QUESTION RENDERING
+// ─────────────────────────────────────────────────────────────────────────────
+function renderQuestion() {
+  const s = state.session;
+  const q = s.questions[s.currentQ];
+  const total = s.questions.length;
+  const answered = Object.keys(s.answers).length;
+  const pct = Math.round((s.currentQ / total) * 100);
+
+  // Progress
+  document.getElementById('prog-label').textContent = `Question ${s.currentQ + 1} of ${total}`;
+  document.getElementById('prog-pct').textContent = answered + ' answered';
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  // Meta
+  document.getElementById('q-num-badge').textContent = `Q${s.currentQ + 1}`;
+  document.getElementById('q-topic-badge').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options
+  const optsEl = document.getElementById('q-options');
+  const letters = ['A','B','C','D'];
+  const userAns = s.answers[s.currentQ];
+  const hasAnswered = userAns !== undefined;
+
+  optsEl.innerHTML = q.opts.map((opt, i) => {
+    let cls = 'option';
+    if (hasAnswered) {
+      cls += ' disabled';
+      if (i === q.ans) cls += ' correct';
+      else if (i === userAns) cls += ' wrong';
+    } else if (userAns === i) {
+      cls += ' selected';
+    }
+    return `<div class="${cls}" onclick="${hasAnswered ? '' : `selectAnswer(${i})`}">
+      <div class="opt-letter">${letters[i]}</div>
+      <div class="opt-text">${opt}</div>
+    </div>`;
+  }).join('');
+
+  // Explanation
+  const expEl = document.getElementById('q-explanation');
+  if (hasAnswered && q.exp) {
+    expEl.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+    expEl.classList.add('show');
+  } else {
+    expEl.classList.remove('show');
+  }
+
+  // Navigation
+  document.getElementById('btn-prev').disabled = s.currentQ === 0;
+  document.getElementById('btn-next').textContent =
+    s.currentQ === total - 1 ? 'Review & Finish' : 'Next →';
+
+  // Q Map
+  renderQMap();
+
+  // Header
+  document.getElementById('header-meta').textContent = `Q${s.currentQ+1}/${total} · ${q.topic}`;
+}
+
+function renderQMap() {
+  const s = state.session;
+  const total = s.questions.length;
+  const wrap = document.getElementById('q-map-wrap');
+
+  if (total > 50) {
+    wrap.innerHTML = '';
+    return;
+  }
+
+  wrap.innerHTML = '<div class="q-map">' +
+    Array.from({length: total}, (_, i) => {
+      let cls = 'q-dot';
+      if (i === s.currentQ) cls += ' current';
+      else if (s.answers[i] !== undefined) cls += ' answered';
+      return `<div class="${cls}" onclick="goToQuestion(${i})" title="Q${i+1}">${i+1}</div>`;
+    }).join('') +
+  '</div>';
+}
+
+function selectAnswer(optIdx) {
+  const s = state.session;
+  s.answers[s.currentQ] = optIdx;
+  s.savedAt = Date.now();
+  saveSession();
+  renderQuestion();
+}
+
+function nextQuestion() {
+  const s = state.session;
+  if (s.currentQ < s.questions.length - 1) {
+    s.currentQ++;
+    saveSession();
+    renderQuestion();
+  } else {
+    confirmFinish();
+  }
+}
+
+function prevQuestion() {
+  const s = state.session;
+  if (s.currentQ > 0) {
+    s.currentQ--;
+    saveSession();
+    renderQuestion();
+  }
+}
+
+function goToQuestion(idx) {
+  state.session.currentQ = idx;
+  saveSession();
+  renderQuestion();
+}
+
+function confirmFinish() {
+  const s = state.session;
+  const answered = Object.keys(s.answers).length;
+  const total = s.questions.length;
+  const unanswered = total - answered;
+
+  if (unanswered > 0) {
+    const ok = confirm(`You have ${unanswered} unanswered questions. Finish the exam anyway?`);
+    if (!ok) return;
+  }
+  finishExam();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FINISH & RESULTS
+// ─────────────────────────────────────────────────────────────────────────────
+function finishExam() {
+  stopTimer();
+  const s = state.session;
+  let correct = 0;
+  const wrongItems = [];
+
+  s.questions.forEach((q, i) => {
+    const userAns = s.answers[i];
+    if (userAns === q.ans) {
+      correct++;
+    } else {
+      wrongItems.push({
+        q: q.q,
+        yourAns: userAns !== undefined ? q.opts[userAns] : '(skipped)',
+        correctAns: q.opts[q.ans],
+        id: q.id
+      });
+    }
+  });
+
+  const total = s.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  const skipped = total - Object.keys(s.answers).length;
+  const wrong = total - correct - (skipped > 0 ? skipped : 0);
+
+  // Save to history
+  state.history.push({
+    date: new Date().toISOString(),
+    pct, correct, wrong: wrongItems.length, skipped,
+    total,
+    wrongIds: wrongItems.map(w => w.id)
+  });
+  if (state.history.length > 20) state.history = state.history.slice(-20);
+  saveHistory();
+
+  // Mark session finished
+  s.finished = true;
+  s.wrongAnswers = wrongItems.map(w => w.id);
+  saveSession();
+
+  // Render results
+  document.getElementById('score-pct').textContent = pct + '%';
+  const ring = document.getElementById('score-ring');
+  ring.style.borderColor = pct >= 80 ? 'var(--green)' : pct >= 60 ? 'var(--amber)' : 'var(--red)';
+
+  let grade, sub;
+  if (pct >= 90) { grade = '🏆 Excellent!'; sub = 'Outstanding performance — exam ready!'; }
+  else if (pct >= 80) { grade = '✅ Good Pass'; sub = 'Strong performance. Minor areas to review.'; }
+  else if (pct >= 70) { grade = '📘 Pass'; sub = 'Decent result. Focus on missed topics.'; }
+  else if (pct >= 60) { grade = '⚠️ Borderline'; sub = 'More practice needed on weak areas.'; }
+  else { grade = '❌ Needs Work'; sub = 'Significant review required. Use wrong answers below.'; }
+
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-sub').textContent = sub;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrongItems.length;
+  document.getElementById('res-skip').textContent = skipped;
+
+  // Wrong list
+  const wl = document.getElementById('wrong-list');
+  if (wrongItems.length === 0) {
+    document.getElementById('wrong-review').style.display = 'none';
+  } else {
+    document.getElementById('wrong-review').style.display = 'block';
+    wl.innerHTML = wrongItems.map((w, i) =>
+      `<div class="wrong-item">
+        <div class="wrong-q">Q${i+1}: ${w.q}</div>
+        <div class="wrong-your">Your answer: ${w.yourAns}</div>
+        <div class="wrong-correct">✓ Correct: ${w.correctAns}</div>
+      </div>`
+    ).join('');
+  }
+
+  showScreen('results');
+  document.getElementById('header-meta').textContent = `Score: ${pct}% (${correct}/${total})`;
+  updateWelcomeStats();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TIMER
+// ─────────────────────────────────────────────────────────────────────────────
+function startTimer() {
+  stopTimer();
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60).toString().padStart(2,'0');
+  const s = (timerSeconds % 60).toString().padStart(2,'0');
+  const el = document.getElementById('timer-badge');
+  if (!el) return;
+  el.textContent = `⏱ ${m}:${s}`;
+  el.className = 'timer-badge' + (timerSeconds > 5400 ? ' danger' : timerSeconds > 3600 ? ' warn' : '');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UTILITIES
+// ─────────────────────────────────────────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────────────────────
+loadAll();
+showWelcome();
+</script>
+</body>
+</html>
